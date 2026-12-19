@@ -110,24 +110,15 @@
 
     // Safety sweep: a fast scroll, a scrollbar jump or a resize can skip the
     // observer's moment, so anything that has reached the screen is shown too.
-    var ticking = false;
-
     function sweep() {
-      ticking = false;
       revealItems.forEach(function (item) {
         if (item.classList.contains('is-visible')) return;
         if (item.getBoundingClientRect().top < window.innerHeight * 0.95) show(item);
       });
     }
 
-    function queueSweep() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(sweep);
-    }
-
-    window.addEventListener('scroll', queueSweep, { passive: true });
-    window.addEventListener('resize', queueSweep);
+    window.addEventListener('scroll', sweep, { passive: true });
+    window.addEventListener('resize', sweep);
     sweep();
   }
 })();
