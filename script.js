@@ -86,33 +86,48 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
 
-  if (reduced || !('IntersectionObserver' in window)) {
-    revealItems.forEach(function (item) {
-      item.classList.add('is-visible');
-    });
-  } else {
-    // Anything already in (or just above) the first screen shows at once, so there
-    // is no flash of blank content while the observer starts up.
-    revealItems = revealItems.filter(function (item) {
-      if (item.getBoundingClientRect().top < window.innerHeight * 0.9) {
-        item.classList.add('is-visible');
-        return false;
-      }
-      return true;
-    });
+  function show(item) {
+    item.classList.add('is-visible');
+  }
 
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealItems.forEach(show);
+  } else {
     var revealObserver = new IntersectionObserver(
       function (entries, observer) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
+          show(entry.target);
           observer.unobserve(entry.target);
         });
       },
       { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }
     );
+
     revealItems.forEach(function (item) {
       revealObserver.observe(item);
     });
+
+    // Safety sweep: a fast scroll, a scrollbar jump or a resize can skip the
+    // observer's moment, so anything that has reached the screen is shown too.
+    var ticking = false;
+
+    function sweep() {
+      ticking = false;
+      revealItems.forEach(function (item) {
+        if (item.classList.contains('is-visible')) return;
+        if (item.getBoundingClientRect().top < window.innerHeight * 0.95) show(item);
+      });
+    }
+
+    function queueSweep() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(sweep);
+    }
+
+    window.addEventListener('scroll', queueSweep, { passive: true });
+    window.addEventListener('resize', queueSweep);
+    sweep();
   }
 })();
