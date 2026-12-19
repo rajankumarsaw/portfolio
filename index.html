@@ -151,11 +151,20 @@
       <h2 class="section-title">Projects</h2>
       <div class="projects-grid reveal">
         <article class="card project-card">
+          <div class="project-shot">
+            <img src="assets/projects/qr-code-generator.webp" width="1100" height="773" loading="lazy" decoding="async" alt="QR Maker page: the text box, size, error-correction, colour and logo controls beside a live QR preview">
+          </div>
           <div class="project-head">
             <h3>QR Code Generator</h3>
             <p class="project-tagline">No-signup QR maker</p>
           </div>
           <p>A small tool that turns a URL, text, phone number or email into a QR code. You can put a logo in the centre, change colours and size, and download the result as a PNG.</p>
+          <ul class="project-features">
+            <li>Turns a URL, text, phone number or email into a QR code, redrawn as you type.</li>
+            <li>Controls for size (128&ndash;1024 px), margin, error-correction level, and foreground and background colours.</li>
+            <li>Optional logo in the centre with a size slider, plus reset and remove-logo buttons.</li>
+            <li>Downloads the code as a PNG or copies a data URL. No signup, no tracking.</li>
+          </ul>
           <ul class="tags">
             <li>HTML</li>
             <li>CSS</li>
@@ -168,11 +177,20 @@
           </div>
         </article>
         <article class="card project-card">
+          <div class="project-shot">
+            <img src="assets/projects/portfolio.webp" width="1100" height="773" loading="lazy" decoding="async" alt="This portfolio's home page: name, short introduction, Download Resume button and quick-facts card on a dark theme">
+          </div>
           <div class="project-head">
             <h3>Portfolio Website</h3>
             <p class="project-tagline">This page</p>
           </div>
           <p>A single-page portfolio built with plain HTML, CSS and JavaScript, with no framework and no build step. The layout adapts to phone, tablet and desktop, and the site is served from GitHub Pages.</p>
+          <ul class="project-features">
+            <li>One page covering About, Skills, Projects, Internships, Certifications and Contact.</li>
+            <li>Plain HTML, CSS and JavaScript, with no framework and no build step.</li>
+            <li>Responsive layout with a collapsible menu on phones and sections that reveal as you scroll.</li>
+            <li>Dark theme with a single accent colour, and the resume PDF downloads straight from the page.</li>
+          </ul>
           <ul class="tags">
             <li>HTML</li>
             <li>CSS</li>
@@ -184,24 +202,32 @@
             <a class="link-arrow" href="https://github.com/rajankumarsaw/portfolio" target="_blank" rel="noopener noreferrer">Source code</a>
           </div>
         </article>
-
         <article class="card project-card">
+          <div class="project-shot">
+            <img src="assets/projects/certificate-registry.webp" width="1100" height="670" loading="lazy" decoding="async" alt="Certificate Registry issue page: a form for name, course and date, with the next certificate number assigned automatically">
+          </div>
           <div class="project-head">
-            <h3>Certificate Verification</h3>
+            <h3>Certificate Verification System</h3>
             <p class="project-tagline">Issue and verify with a QR code</p>
           </div>
-          <p>A certificate flow with a QR code on every certificate. A form builds the card, and the verify page reads the ID from the QR code and shows a clear valid or not-found result. There are two versions: a browser demo with a JSON registry, and a local Python app that saves every certificate to an Excel file and numbers them automatically.</p>
+          <p>A certificate flow with a QR code on every certificate. A form builds the card, and the verify page reads the ID from the QR code and shows a clear valid or not-found result. The hosted version keeps every certificate in an online registry, and the repo also has a local Python app that saves each one to an Excel file.</p>
+          <ul class="project-features">
+            <li>Issues a certificate from a name, course and date, and assigns the certificate number automatically (0001, 0002, &hellip;).</li>
+            <li>Every certificate becomes a print-ready card with a QR code that opens its own verify page.</li>
+            <li>The verify page checks an ID against the online registry and shows a green valid or red not-found result.</li>
+            <li>A registry page lists every certificate with search and a CSV download, and Settings sets the number prefix and the next number.</li>
+          </ul>
           <ul class="tags">
             <li>HTML</li>
             <li>CSS</li>
             <li>JavaScript</li>
             <li>Python</li>
             <li>Flask</li>
-            <li>Excel</li>
+            <li>Netlify Functions</li>
             <li>QR code</li>
           </ul>
           <div class="project-links">
-            <a class="link-arrow" href="https://rajankumarsaw.github.io/certificate-verification/" target="_blank" rel="noopener noreferrer">Live demo</a>
+            <a class="link-arrow" href="https://certificate-registry.netlify.app/" target="_blank" rel="noopener noreferrer">Live demo</a>
             <a class="link-arrow" href="https://github.com/rajankumarsaw/certificate-verification" target="_blank" rel="noopener noreferrer">Source code</a>
           </div>
         </article>
