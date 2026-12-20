@@ -1,32 +1,45 @@
 # Portfolio
 
-A single-page personal portfolio website for Rajan Kumar Saw, built with plain HTML, CSS
-and a little JavaScript. No framework, no build step, no dependencies.
+My personal portfolio: a single page with about, skills, projects, internships, certifications and contact details.
 
-Live site: <https://rajankumarsaw.github.io/portfolio/>
+**[Live site](https://rajankumarsaw.github.io/portfolio/)**
 
-## What's inside
+![Portfolio screenshot](portfolio.png)
 
-- `index.html` - the page: hero, about, skills, projects, internships, certifications,
-  achievements and contact.
-- `style.css` - all styling, including the dark theme, the accent colour and the
-  responsive layout for tablet and phone widths.
-- `script.js` - the current year in the footer, the mobile menu, the highlight on the nav
-  link for the section in view, and the fade-in when a section scrolls into view.
-- `resume.pdf` - the resume linked from the "Download Resume" buttons.
+## Features
 
-## How to run
+- One page with about, skills, projects, internships, certifications and contact
+- Sticky navigation that highlights the section you are reading
+- Downloadable resume (`resume.pdf`)
+- Responsive layout that works on phones, tablets and desktops
+- No framework and no build step
+
+## Tech stack
+
+- Plain HTML, CSS and JavaScript
+- `script.js` sets the footer year and the active navigation link
+
+## Project structure
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | the page content |
+| `style.css` | all styling, including the responsive layout |
+| `script.js` | footer year and active section highlighting |
+| `resume.pdf` | the resume linked from the page |
+| `assets/projects/` | project screenshots used on the page |
+
+## Run locally
 
 Open `index.html` in any browser. There is nothing to install and no server needed.
 
-## How it is hosted
-
-The site is published with GitHub Pages from the `main` branch of this repository. Any
-commit to `main` goes live at the URL above within a minute or two.
-
 ## Editing
 
-- Text and sections live in `index.html`.
-- Colours, spacing and the breakpoints are CSS variables and media queries at the top and
-  bottom of `style.css`.
-- To update the resume, replace `resume.pdf` and keep the same file name.
+The content is plain text in `index.html`. Change the text, save, and refresh. Colours and spacing live at the top of `style.css` in the `:root` block.
+
+## Author
+
+**Rajan Kumar Saw** - B.Tech CSE (IoT), Government Engineering College Khagaria
+
+- GitHub: [@rajankumarsaw](https://github.com/rajankumarsaw)
+- LinkedIn: [rajankumarsaw](https://www.linkedin.com/in/rajankumarsaw)
